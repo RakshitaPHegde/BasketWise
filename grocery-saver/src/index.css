@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-paperdim text-ink font-body antialiased;
+  background-image: radial-gradient(circle at 1px 1px, rgba(27,43,34,0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: #E2A233;
+  color: #1B2B22;
+}
+
+/* Dashed "perforation" divider used throughout, ledger-style */
+.perforated {
+  background-image: repeating-linear-gradient(90deg, #D8D0BB, #D8D0BB 6px, transparent 6px, transparent 12px);
+  height: 1px;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #D8D0BB;
+  border-radius: 4px;
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: scale(1.06) rotate(-1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.animate-stamp {
+  animation: stamp-in 0.35s ease-out both;
+}
